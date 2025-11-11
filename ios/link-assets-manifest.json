@@ -1,0 +1,33 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/DMSans_18pt-Bold.ttf",
+      "sha1": "51e165d32011543c3d640e5eb18e2191f79c00ae"
+    },
+    {
+      "path": "assets/fonts/DMSans_18pt-Medium.ttf",
+      "sha1": "f59beef6afefdd1bdbbbae740fac9c4eddcc4c8e"
+    },
+    {
+      "path": "assets/fonts/DMSans_18pt-Regular.ttf",
+      "sha1": "86153d823a4ca1201b50c34e926a1cfd5f4b6719"
+    },
+    {
+      "path": "assets/fonts/DMSans_18pt-Thin.ttf",
+      "sha1": "3df6cab8d22dd341a7850cf034a4bec910b03b59"
+    },
+    {
+      "path": "assets/fonts/Poppins-Bold.ttf",
+      "sha1": "875cf0cecd647bcf22e79d633d868c1b1ec98dfa"
+    },
+    {
+      "path": "assets/fonts/Poppins-Medium.ttf",
+      "sha1": "283f21b44efbdbf276ba802be2d949a36bbc4233"
+    },
+    {
+      "path": "assets/fonts/Poppins-Regular.ttf",
+      "sha1": "fdd3002e7d814ee47c1c1b8487c72c6bbb3a2d00"
+    }
+  ]
+}

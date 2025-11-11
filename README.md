@@ -1,115 +1,135 @@
-# ✅ React Native Take-home Assignment — "tasked"
+🧭 Tasked – React Native To-Do App
+📝 Summary of Implementation
 
-## 🧠 Objective
+This project implements a minimalist and optimized task management mobile app built with React Native CLI.
+The app allows users to add, edit, complete, and delete tasks with smooth animations and local data persistence.
 
-This assignment is intended to evaluate your understanding of UI development and local state management in **React Native**.
+Demo ios: https://www.youtube.com/shorts/b8BZD-U3R1U
+Demo android: https://www.youtube.com/shorts/MJz2FEbj1FM
 
-You will build a TODO list app based on a provided Figma design, with a focus on **styling, interactions, and local persistence**.
+✨ Core Features
 
----
+➕ Add new tasks with an expanding multiline input
 
-## 🎨 Design
+✏️ Edit and delete tasks
 
-Please use the following Figma file as the reference for your design:
+✅ Toggle completion (completed tasks move to the bottom)
 
-👉 [Figma Design – tasked](https://www.figma.com/design/snheK7vmaMYoedBuBPACWo/tasked-%E2%80%94-the-to-do-list-app?node-id=0-1&p=f&m=dev)
+💾 Persistent storage using AsyncStorage
 
-Aim to match the layout, spacing, font weights, and interaction patterns as closely as possible.
+⚡ Real-time UI updates powered by Zustand
 
----
+🎨 Custom typography (Poppins)
 
-## 🚧 Features
+🎞️ Reanimated animations (swipe to delete, floating button, backdrop fade, splash screen)
 
-The app should allow users to:
+⚙️ Rationale for Local Storage Method
 
-- ✅ View a list of TODO items
-- ➕ Add a new TODO item using the input field
-- ✏️ Edit a TODO item's title
-- ✅ Toggle completion (checked/unchecked)
-- ❌ Delete a TODO item
+The app uses AsyncStorage via @react-native-async-storage/async-storage to persist todos locally.
 
-All TODOs must be **persisted on the device** using a local storage solution of your choice.
+Why AsyncStorage?
 
----
+🔹 Lightweight and native to React Native
 
-## 💾 Data Persistence
+🔹 Asynchronous and non-blocking
 
-- You must persist data locally on the device.
-- You are free to choose **any storage medium**.
-- Please include a short explanation in your pull request explaining:
-  - Why you chose that storage method
-  - What trade-offs you considered (e.g., performance, ease of use, scalability)
+🔹 Ideal for small data sets (e.g., task lists)
 
----
+🔹 Integrates perfectly with Zustand’s persist middleware
 
-## 🧠 State Management
+🔹 Requires no additional database setup (like SQLite / Realm)
 
-Global state management (e.g., using Zustand, Redux, Recoil, Jotai, etc.) is **optional**.
+Result: Todos remain saved even after app reloads or restarts, ensuring a seamless offline experience.
 
-- If you choose to use global state, please explain:
-  - Why it was necessary
-  - What benefits it provided in this case
+🧠 Rationale for Global State Management
 
-Otherwise, using `useState`/`useReducer` locally is completely acceptable.
+The app uses Zustand for global state management.
 
----
+Why Zustand?
 
-## 📱 Development Guidelines
+⚡ Lightweight & performant – updates only affected components
 
-- You may use **any React Native setup** (e.g., React Native CLI, Expo, or a custom configuration)
-- Feel free to use community libraries for icons, UI, or gesture handling
-- Try to match the visual design as closely as possible
-- Focus on writing clean, readable, and maintainable code
+🧩 Simple hook API – create() and useStore() are minimal and clean
 
----
+🔄 Persistent – integrated persist middleware with AsyncStorage
 
-## 💫 Bonus (Optional)
+🧠 Predictable – clear separation between logic (store) and UI (components)
 
-If you'd like to go the extra mile, feel free to enhance the user experience by adding animations using [`react-native-reanimated`](https://docs.swmansion.com/react-native-reanimated/).
+💡 Scalable – supports adding more UI / domain states easily
 
-Examples could include:
-- Animating list item additions/removals
-- Animating checkbox toggles
-- Transitions on input focus or interactions
+Store Structure:
 
-Please consider these as mere examples. You have the complete creative freedom to animate however you see fit. Additionally, please remember this is purely optional and **not required** to complete the exercise.
+{
+  todos: [],               // array of tasks
+  addTodo: (text) => {},   // add task
+  deleteTodo: (id) => {},  // delete task
+  editTodo: (id, text) => {},
+  toggleTodo: (id) => {},  // mark completed
+  clearTodos: () => {},
+  isAdd: false,             // controls input visibility
+  setAdd: (state) => {},    // toggle add mode
+}
 
----
+⚡ Optimization Techniques
+Technique	Purpose
+React.memo	Prevents unnecessary re-renders
+useCallback / useMemo	Memoizes handlers and derived data
+Zustand selective re-renders	Only subscribed components update
+FlatList virtualization	Efficient list rendering
+Reanimated (native-thread animations)	Smooth 60 FPS transitions
+AsyncStorage persistence	Saves and hydrates state instantly
+Lazy conditional rendering	Mounts components only when needed
+🧩 Project Architecture
+src/
+ ├── components/
+ │    ├── header.js
+ │    ├── task.js
+ │    ├── input-task.js
+ │    ├── add-button.js
+ │    └── backdrop.js
+ ├── screens/
+ │    └── home.js
+ ├── store/
+ │    └── store.js
+ ├── theme/
+ │    ├── colors.js
+ │    ├── fonts.js
+ │    └── theme-context.js
+ └── hooks/
+      └── useKeyboard.js
 
-## 🧾 Submission Instructions
 
-1. **Fork** this repository to your own GitHub account.
-2. Create a new branch named `develop`.
-3. Complete your work on this branch.
-4. Create a **Pull Request to your own fork** (`develop` → `main`).
-5. Make sure to fill out the provided **PR template**, including:
-   - Summary of your implementation
-   - Rationale for chosen local storage method
-   - (If used) Rationale for global state management
-   - A short demo video or GIF of the app in use
-6. Fill [this form](https://coda.io/form/Type-B-Digital-Take-Home-assessment-submission_dhoOxXXJp0V) to officially submit your work
-7. Do NOT send any direct emails with your submissions
+This structure keeps the app modular, scalable, and easy to maintain.
 
-> ⚠️ Submissions may not be considered if the instructions are not followed correctly
+🚀 Outcome
 
----
+✨ Modern, clean UI with teal-themed branding
 
-## ⏳ Time Expectation
+🔁 Instant state synchronization using Zustand
 
-We expect this task to take around **4–6 hours**. Please don’t over-optimize — the goal is to assess your ability to build and ship clean, functional React Native UIs with basic persistence.
+🎞️ Native-smooth animations via Reanimated
 
----
+📱 Cross-platform (iOS + Android)
 
-## ✅ Evaluation Criteria
+💾 Persistent offline experience
 
-- Instructions followed
-- Visual accuracy to the Figma design
-- Functional completeness of all features
-- Code structure and modularity
-- Correct use of local persistence
-- Clarity in PR write-up and reasoning
-- (Optional) Effective use of global state
+✅ Summary Table
+Category	Choice	Rationale
+Framework	React Native CLI	Direct native control, flexibility
+State Management	Zustand	Lightweight, persistent, predictable
+Storage	AsyncStorage	Offline persistence, small footprint
+Animations	React Native Reanimated	Smooth 60 FPS motion
+Optimization	Memoization + selective re-renders	Efficient performance
+🧾 PR Checklist
 
----
+ Implemented local persistence with AsyncStorage
 
-Thank you for your time and effort — we’re excited to see what you build!
+ Integrated Zustand for global state
+
+ Optimized FlatList performance
+
+ Added animations for add button, swipe delete, and splash
+
+ Verified app on Android + iOS
+
+ Ensured all tasks persist across reloads
