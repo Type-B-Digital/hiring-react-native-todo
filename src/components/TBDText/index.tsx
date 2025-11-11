@@ -1,9 +1,9 @@
 import React, { memo } from "react";
 import { Text, TextProps } from "react-native-paper";
 
-const TBDText = ({ ...props }: TextProps<any>) => {
+const TBDText = ({ children, ...props }: TextProps<any>) => {
   return (
-    <Text {...props} />
+    <Text {...props}>{children}</Text>
   );
 };
 
