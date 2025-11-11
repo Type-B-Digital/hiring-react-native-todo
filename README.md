@@ -1,97 +1,135 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+🧭 Tasked – React Native To-Do App
+📝 Summary of Implementation
 
-# Getting Started
+This project implements a minimalist and optimized task management mobile app built with React Native CLI.
+The app allows users to add, edit, complete, and delete tasks with smooth animations and local data persistence.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Demo ios: https://www.youtube.com/shorts/b8BZD-U3R1U
+Demo android: https://www.youtube.com/shorts/MJz2FEbj1FM
 
-## Step 1: Start Metro
+✨ Core Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+➕ Add new tasks with an expanding multiline input
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+✏️ Edit and delete tasks
 
-```sh
-# Using npm
-npm start
+✅ Toggle completion (completed tasks move to the bottom)
 
-# OR using Yarn
-yarn start
-```
+💾 Persistent storage using AsyncStorage
 
-## Step 2: Build and run your app
+⚡ Real-time UI updates powered by Zustand
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+🎨 Custom typography (Poppins)
 
-### Android
+🎞️ Reanimated animations (swipe to delete, floating button, backdrop fade, splash screen)
 
-```sh
-# Using npm
-npm run android
+⚙️ Rationale for Local Storage Method
 
-# OR using Yarn
-yarn android
-```
+The app uses AsyncStorage via @react-native-async-storage/async-storage to persist todos locally.
 
-### iOS
+Why AsyncStorage?
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+🔹 Lightweight and native to React Native
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+🔹 Asynchronous and non-blocking
 
-```sh
-bundle install
-```
+🔹 Ideal for small data sets (e.g., task lists)
 
-Then, and every time you update your native dependencies, run:
+🔹 Integrates perfectly with Zustand’s persist middleware
 
-```sh
-bundle exec pod install
-```
+🔹 Requires no additional database setup (like SQLite / Realm)
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Result: Todos remain saved even after app reloads or restarts, ensuring a seamless offline experience.
 
-```sh
-# Using npm
-npm run ios
+🧠 Rationale for Global State Management
 
-# OR using Yarn
-yarn ios
-```
+The app uses Zustand for global state management.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Why Zustand?
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+⚡ Lightweight & performant – updates only affected components
 
-## Step 3: Modify your app
+🧩 Simple hook API – create() and useStore() are minimal and clean
 
-Now that you have successfully run the app, let's make changes!
+🔄 Persistent – integrated persist middleware with AsyncStorage
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+🧠 Predictable – clear separation between logic (store) and UI (components)
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+💡 Scalable – supports adding more UI / domain states easily
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Store Structure:
 
-## Congratulations! :tada:
+{
+  todos: [],               // array of tasks
+  addTodo: (text) => {},   // add task
+  deleteTodo: (id) => {},  // delete task
+  editTodo: (id, text) => {},
+  toggleTodo: (id) => {},  // mark completed
+  clearTodos: () => {},
+  isAdd: false,             // controls input visibility
+  setAdd: (state) => {},    // toggle add mode
+}
 
-You've successfully run and modified your React Native App. :partying_face:
+⚡ Optimization Techniques
+Technique	Purpose
+React.memo	Prevents unnecessary re-renders
+useCallback / useMemo	Memoizes handlers and derived data
+Zustand selective re-renders	Only subscribed components update
+FlatList virtualization	Efficient list rendering
+Reanimated (native-thread animations)	Smooth 60 FPS transitions
+AsyncStorage persistence	Saves and hydrates state instantly
+Lazy conditional rendering	Mounts components only when needed
+🧩 Project Architecture
+src/
+ ├── components/
+ │    ├── header.js
+ │    ├── task.js
+ │    ├── input-task.js
+ │    ├── add-button.js
+ │    └── backdrop.js
+ ├── screens/
+ │    └── home.js
+ ├── store/
+ │    └── store.js
+ ├── theme/
+ │    ├── colors.js
+ │    ├── fonts.js
+ │    └── theme-context.js
+ └── hooks/
+      └── useKeyboard.js
 
-### Now what?
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+This structure keeps the app modular, scalable, and easy to maintain.
 
-# Troubleshooting
+🚀 Outcome
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+✨ Modern, clean UI with teal-themed branding
 
-# Learn More
+🔁 Instant state synchronization using Zustand
 
-To learn more about React Native, take a look at the following resources:
+🎞️ Native-smooth animations via Reanimated
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+📱 Cross-platform (iOS + Android)
+
+💾 Persistent offline experience
+
+✅ Summary Table
+Category	Choice	Rationale
+Framework	React Native CLI	Direct native control, flexibility
+State Management	Zustand	Lightweight, persistent, predictable
+Storage	AsyncStorage	Offline persistence, small footprint
+Animations	React Native Reanimated	Smooth 60 FPS motion
+Optimization	Memoization + selective re-renders	Efficient performance
+🧾 PR Checklist
+
+ Implemented local persistence with AsyncStorage
+
+ Integrated Zustand for global state
+
+ Optimized FlatList performance
+
+ Added animations for add button, swipe delete, and splash
+
+ Verified app on Android + iOS
+
+ Ensured all tasks persist across reloads
