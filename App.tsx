@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import {
   SafeAreaProvider,
@@ -7,14 +7,18 @@ import {
 import TBDCheckbox from "./src/components/TBDCheckbox";
 import TBDTextInput from "./src/components/TBDTextInput";
 import { DEFAULT_MARGIN } from "./src/constants/TBDConstants";
+import TBDText from "./src/components/TBDText";
 
 const App = () => {
   return (
     <PaperProvider>
       <SafeAreaProvider>
         <SafeAreaView style={styles.container}>
-          <TBDTextInput label={"hansa"} />
-          <TBDCheckbox status={"checked"} label={"hansa"} />
+          <View style={{ margin: DEFAULT_MARGIN }}>
+            <TBDText variant="titleLarge">tasked</TBDText>
+            <TBDTextInput label={"hansa"} />
+            <TBDCheckbox status={"unchecked"} label={"hansa"} />
+          </View>
         </SafeAreaView>
       </SafeAreaProvider>
     </PaperProvider>
@@ -23,7 +27,11 @@ const App = () => {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: DEFAULT_MARGIN
+    flex: 1
+  },
+  frame: {
+    flexDirection: "row",
+    marginHorizontal: DEFAULT_MARGIN
   }
 });
 
