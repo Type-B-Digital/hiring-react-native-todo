@@ -28,7 +28,8 @@ const TodoItem = ({ item, onEditOn, onToggle, onEdit, onDelete }: TodoItemProps)
       {
         text: "No",
         style: "cancel",
-      }], { cancelable: true }
+      }],
+      { cancelable: true }
     );
   };
 
@@ -43,11 +44,28 @@ const TodoItem = ({ item, onEditOn, onToggle, onEdit, onDelete }: TodoItemProps)
       {
         text: "No",
         style: "cancel",
-      }], { cancelable: true });
+      }],
+      { cancelable: true }
+    );
   };
 
   const onCheckboxPress = (): void => {
-    onToggle(item.id);
+    if (item.status) {
+      Alert.alert("Uncheck ?", `Do you really want to uncheck "${item.title}" todo?`,
+        [{
+          text: "Yes",
+          isPreferred: true,
+          onPress: () => onToggle(item.id),
+        },
+        {
+          text: "No",
+          style: "cancel",
+        }],
+        { cancelable: true }
+      );
+    } else {
+      onToggle(item.id);
+    }
   };
 
   return (
