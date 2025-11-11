@@ -1,115 +1,97 @@
-# ✅ React Native Take-home Assignment — "tasked"
+This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
-## 🧠 Objective
+# Getting Started
 
-This assignment is intended to evaluate your understanding of UI development and local state management in **React Native**.
+> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-You will build a TODO list app based on a provided Figma design, with a focus on **styling, interactions, and local persistence**.
+## Step 1: Start Metro
 
----
+First, you will need to run **Metro**, the JavaScript build tool for React Native.
 
-## 🎨 Design
+To start the Metro dev server, run the following command from the root of your React Native project:
 
-Please use the following Figma file as the reference for your design:
+```sh
+# Using npm
+npm start
 
-👉 [Figma Design – tasked](https://www.figma.com/design/snheK7vmaMYoedBuBPACWo/tasked-%E2%80%94-the-to-do-list-app?node-id=0-1&p=f&m=dev)
+# OR using Yarn
+yarn start
+```
 
-Aim to match the layout, spacing, font weights, and interaction patterns as closely as possible.
+## Step 2: Build and run your app
 
----
+With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
-## 🚧 Features
+### Android
 
-The app should allow users to:
+```sh
+# Using npm
+npm run android
 
-- ✅ View a list of TODO items
-- ➕ Add a new TODO item using the input field
-- ✏️ Edit a TODO item's title
-- ✅ Toggle completion (checked/unchecked)
-- ❌ Delete a TODO item
+# OR using Yarn
+yarn android
+```
 
-All TODOs must be **persisted on the device** using a local storage solution of your choice.
+### iOS
 
----
+For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
 
-## 💾 Data Persistence
+The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
 
-- You must persist data locally on the device.
-- You are free to choose **any storage medium**.
-- Please include a short explanation in your pull request explaining:
-  - Why you chose that storage method
-  - What trade-offs you considered (e.g., performance, ease of use, scalability)
+```sh
+bundle install
+```
 
----
+Then, and every time you update your native dependencies, run:
 
-## 🧠 State Management
+```sh
+bundle exec pod install
+```
 
-Global state management (e.g., using Zustand, Redux, Recoil, Jotai, etc.) is **optional**.
+For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
 
-- If you choose to use global state, please explain:
-  - Why it was necessary
-  - What benefits it provided in this case
+```sh
+# Using npm
+npm run ios
 
-Otherwise, using `useState`/`useReducer` locally is completely acceptable.
+# OR using Yarn
+yarn ios
+```
 
----
+If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
-## 📱 Development Guidelines
+This is one way to run your app — you can also build it directly from Android Studio or Xcode.
 
-- You may use **any React Native setup** (e.g., React Native CLI, Expo, or a custom configuration)
-- Feel free to use community libraries for icons, UI, or gesture handling
-- Try to match the visual design as closely as possible
-- Focus on writing clean, readable, and maintainable code
+## Step 3: Modify your app
 
----
+Now that you have successfully run the app, let's make changes!
 
-## 💫 Bonus (Optional)
+Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
 
-If you'd like to go the extra mile, feel free to enhance the user experience by adding animations using [`react-native-reanimated`](https://docs.swmansion.com/react-native-reanimated/).
+When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
 
-Examples could include:
-- Animating list item additions/removals
-- Animating checkbox toggles
-- Transitions on input focus or interactions
+- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
+- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
 
-Please consider these as mere examples. You have the complete creative freedom to animate however you see fit. Additionally, please remember this is purely optional and **not required** to complete the exercise.
+## Congratulations! :tada:
 
----
+You've successfully run and modified your React Native App. :partying_face:
 
-## 🧾 Submission Instructions
+### Now what?
 
-1. **Fork** this repository to your own GitHub account.
-2. Create a new branch named `develop`.
-3. Complete your work on this branch.
-4. Create a **Pull Request to your own fork** (`develop` → `main`).
-5. Make sure to fill out the provided **PR template**, including:
-   - Summary of your implementation
-   - Rationale for chosen local storage method
-   - (If used) Rationale for global state management
-   - A short demo video or GIF of the app in use
-6. Fill [this form](https://coda.io/form/Type-B-Digital-Take-Home-assessment-submission_dhoOxXXJp0V) to officially submit your work
-7. Do NOT send any direct emails with your submissions
+- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
+- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
 
-> ⚠️ Submissions may not be considered if the instructions are not followed correctly
+# Troubleshooting
 
----
+If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
 
-## ⏳ Time Expectation
+# Learn More
 
-We expect this task to take around **4–6 hours**. Please don’t over-optimize — the goal is to assess your ability to build and ship clean, functional React Native UIs with basic persistence.
+To learn more about React Native, take a look at the following resources:
 
----
-
-## ✅ Evaluation Criteria
-
-- Instructions followed
-- Visual accuracy to the Figma design
-- Functional completeness of all features
-- Code structure and modularity
-- Correct use of local persistence
-- Clarity in PR write-up and reasoning
-- (Optional) Effective use of global state
-
----
-
-Thank you for your time and effort — we’re excited to see what you build!
+- [React Native Website](https://reactnative.dev) - learn more about React Native.
+- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
+- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
+- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
+- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
