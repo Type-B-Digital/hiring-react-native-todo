@@ -5,11 +5,12 @@ export type TypeTodo = {
   title: string,
   status: boolean,
   createdAt: Date,
-  updatedAt: Date | undefined,
+  updatedAt?: Date | undefined,
 };
 
 export type TodoItemProps = {
   item: TypeTodo,
+  onEditOn: () => void,
   onToggle: (id: string) => void,
   onEdit: (id: string, title: string) => void,
   onDelete: (id: string) => void,

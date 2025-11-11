@@ -5,17 +5,33 @@ import {
   SafeAreaProvider,
   SafeAreaView
 } from "react-native-safe-area-context";
+import TBDText from "./src/components/TBDText";
 import TBDTextInput from "./src/components/TBDTextInput";
 import { DEFAULT_MARGIN } from "./src/constants/TBDConstants";
 import { TypeTodo } from "./src/constants/TBDTypes";
 import TodoItem from "./src/containers/TodoItem";
+import { useTodoStore } from "./src/store/store";
 
 const App = () => {
-  const [nextTodo, setNextTodo] = useState<string>('');
+  const { todos, add, toggle, edit, remove } = useTodoStore();
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [nextTodo, setNextTodo] = useState<string>("");
+
+  const onEditOn = () => {
+    setIsEditing(!isEditing);
+  };
+
+  const onSubmitAdd = () => {
+    add(nextTodo);
+    setNextTodo("");
+  };
 
   const renderItem = ({ item }: { item: TypeTodo }) => {
     return (
-      <TodoItem item={item} onToggle={() => { }} onEdit={() => { }} onDelete={() => { }} />
+      <TodoItem item={item} onEditOn={onEditOn}
+        onToggle={() => toggle(item.id)}
+        onEdit={(id, title) => edit(id, title)}
+        onDelete={() => remove(item.id)} />
     );
   };
 
@@ -23,24 +39,14 @@ const App = () => {
     <PaperProvider>
       <SafeAreaProvider>
         <SafeAreaView style={styles.container}>
-          <View style={{ margin: DEFAULT_MARGIN }}>
-            <TBDTextInput label={""} value={nextTodo} onChangeText={setNextTodo} />
+          <TBDText variant={"displayMedium"} style={styles.title}>tasked</TBDText>
+          <View style={{ margin: 0 }}>
+            {!isEditing && <TBDTextInput label={""} value={nextTodo} onChangeText={setNextTodo} onSubmitEditing={onSubmitAdd} />}
             <FlatList
-              data={[{
-                id: 'string',
-                title: 'string',
-                status: false,
-                createdAt: new Date(),
-                updatedAt: undefined
-              }, {
-                id: 'string2',
-                title: 'string',
-                status: true,
-                createdAt: new Date(),
-                updatedAt: undefined
-              }]}
+              data={todos}
               keyExtractor={(item, index) => `${index}${item.title}`}
               renderItem={renderItem}
+              ListEmptyComponent={<TBDText style={styles.emptyComponent}>{`\nNo Todo Items available to Display.\nPress on the TextField to continue.`}</TBDText>}
             />
           </View>
         </SafeAreaView>
@@ -56,6 +62,14 @@ const styles = StyleSheet.create({
   frame: {
     flexDirection: "row",
     marginHorizontal: DEFAULT_MARGIN
+  },
+  emptyComponent: {
+    textAlign: "center"
+  },
+  title: {
+    fontWeight: "bold",
+    paddingHorizontal: DEFAULT_MARGIN,
+    paddingVertical: DEFAULT_MARGIN
   }
 });
 
