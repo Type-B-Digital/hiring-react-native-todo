@@ -1,83 +1,168 @@
-## 🚀 Description
+# TODO App Implementation
 
-Briefly describe the features you’ve implemented in this PR.  
-Mention any key implementation details, edge cases, or design decisions.
+## 📋 Summary
 
-> Example:  
-> - Implemented task creation form  
-> - Added toggle functionality for task completion  
-> - Enabled local persistence using AsyncStorage
+This PR implements a fully functional TODO application for React Native with a clean, modern UI design. The app allows users to create, edit, toggle, and delete tasks with smooth animations and local persistence.
 
----
+## ✨ Features Implemented
 
-## 💡 Solution Rationale & User Value
+### Core Functionality
 
-Please take a moment to explain:
+- ✅ **View TODO List** - Display all tasks with visual distinction between completed and uncompleted items
+- ➕ **Add New Tasks** - Add tasks via input field with keyboard submission
+- ✏️ **Edit Tasks** - Click on task title to edit in-place
+- ✅ **Toggle Completion** - Tap checkbox to mark tasks as complete/incomplete
+- ❌ **Delete Tasks** - Delete button appears when editing a task
+- 💾 **Local Persistence** - All tasks are saved locally and persist across app restarts
 
-- Why you structured the solution the way you did
-- What you were optimizing for (e.g. performance, readability, UX)
-- How this benefits the end user
+### UI/UX Enhancements
 
-This helps us understand how you think and make decisions.
+- 🎨 **Modern Design** - Clean interface matching the provided design specifications
+- ⌨️ **Keyboard Handling** - Input field appears/disappears with smooth animations
+- 🔘 **Smart Button Positioning** - Add/Close button moves above keyboard when active
+- 🎭 **Smooth Animations** - Fade and slide animations for input field and task list items
+- 📱 **Toast Notifications** - User feedback for all actions (add, update, delete, toggle)
+- 🎯 **Intuitive Interactions** - Tap task title to edit, tap checkbox to toggle
 
----
+## 🗄️ Local Storage Implementation
 
-## 💾 Local Persistence Rationale
+### Chosen Method: AsyncStorage
 
-Explain which local storage method you used (e.g. AsyncStorage, MMKV, SQLite) and why.  
-Include any trade-offs or reasons behind your choice.
+**Why AsyncStorage?**
 
----
+- **Simplicity**: AsyncStorage is the standard, built-in solution for React Native/Expo projects
+- **Zero Configuration**: No additional setup required, works out of the box
+- **Cross-Platform**: Consistent behavior across iOS, Android, and Web
+- **Sufficient for Use Case**: Perfect for small to medium datasets (TODO lists typically contain < 1000 items)
+- **Well-Documented**: Extensive community support and documentation
 
-## 🧠 Global State (if used)
+**Trade-offs Considered:**
 
-If you used a global state management solution (e.g. Redux, Zustand), briefly explain:
+| Option           | Pros                              | Cons                                    | Decision                              |
+| ---------------- | --------------------------------- | --------------------------------------- | ------------------------------------- |
+| **AsyncStorage** | Simple, built-in, no setup        | 10MB limit, synchronous API             | ✅ **Chosen** - Best fit for TODO app |
+| **SQLite**       | Powerful, scalable, query support | Complex setup, overkill for simple data | ❌ Too complex for this use case      |
+| **MMKV**         | Very fast, efficient              | Requires native module, more setup      | ❌ Unnecessary complexity             |
+| **File System**  | Full control                      | Manual serialization, error-prone       | ❌ More work, less reliable           |
 
-- Why it was used
-- What value it added over local state
+**Implementation Details:**
 
----
+- Storage key: `@todos`
+- Data format: JSON array of task objects
+- Auto-save on every change (add, update, delete, toggle)
+- Auto-load on app startup
+- Error handling with fallback to empty array
 
-## 💫 Animations (Bonus, if implemented)
+## 🏗️ State Management
 
-If you added animations using `react-native-reanimated`, please describe them here.  
-Let us know what you animated and why you chose to do so.
+### Approach: Local useState (No Global State)
 
----
+**Why Local State?**
 
-## 🎥 Demo Video
+- **Simplicity**: Single-screen application doesn't require complex state management
+- **No Dependencies**: Avoids adding unnecessary libraries (Zustand, Redux, etc.)
+- **Easier to Understand**: Direct state management is more maintainable for this scope
+- **Performance**: No overhead from global state subscriptions
 
-Include a link to a short screen recording (e.g. Loom or MP4) showing the app in use.
+**State Structure:**
 
-> Example:  
-> https://loom.com/share/your-demo-link
+```typescript
+- todos: Task[] - Array of all tasks
+- isInputVisible: boolean - Controls input field visibility
+- inputText: string - Current input value
+- editingTodoId: string | null - ID of task being edited
+- keyboardHeight: number - Keyboard height for positioning
+```
 
----
+**Benefits:**
 
-## 🛠️ Setup Instructions (if different from README)
+- Clear data flow
+- Easy to debug
+- Minimal bundle size
+- Fast development
 
-Mention any additional setup steps or environment changes, if applicable.
+## 🎨 Design Implementation
 
----
+### Design System
 
-## 📌 Known Limitations / Assumptions
+- **Colors**:
+  - Primary (Aqua): `#51ACB4` for completed checkboxes and action button
+  - Text: Black (`#111111`) for active, Gray (`#555555`) for completed
+  - Background: White with light gray input field
+- **Typography**:
+  - Title: TT Firs Neue Trial Bold (2rem)
+  - Body: DM Sans Regular (1.125rem)
+- **Spacing**: Consistent padding and gaps using Tailwind classes
+- **Icons**: Ionicons from @expo/vector-icons
 
-List any known bugs, incomplete features, or assumptions made during implementation.
+### Animations
 
----
+- **Input Field**: Fade in/out with slide-up animation (300ms)
+- **Task Items**: Staggered fade-in from bottom (50ms delay per item)
+- **Delete Button**: Fade in when editing (200ms)
+- **Button Position**: Instant repositioning (no animation per requirements)
 
-## ✅ Checklist
+## 🛠️ Technical Stack
 
-- [ ] Tasks can be added
-- [ ] Tasks can be viewed
-- [ ] Tasks can be edited
-- [ ] Tasks can be marked complete/incomplete
-- [ ] Tasks can be deleted
-- [ ] Data is persisted locally on the device
-- [ ] Local storage method explained
-- [ ] (Optional) Global state usage explained
-- [ ] (Optional) Animations added using `react-native-reanimated`
-- [ ] Demo video included
-- [ ] Solution rationale & user value explained
+- **Framework**: React Native with Expo Router
+- **Styling**: NativeWind (Tailwind CSS for React Native)
+- **Storage**: @react-native-async-storage/async-storage
+- **Animations**: react-native-reanimated
+- **Notifications**: react-native-toast-message
+- **TypeScript**: Full type safety
 
----
+## 📱 User Flow
+
+1. **Adding a Task**:
+   - Tap plus button → Input appears
+   - Type task name → Press "Done" on keyboard
+   - Task added to top of list → Toast notification
+
+2. **Editing a Task**:
+   - Tap task title → Input appears with current text
+   - Edit text → Press "Done" on keyboard
+   - Task updated → Toast notification
+
+3. **Toggling Completion**:
+   - Tap checkbox → Task toggles completed state
+   - Visual feedback (strikethrough, color change) → Toast notification
+
+4. **Deleting a Task**:
+   - Tap task title to edit → Delete button appears
+   - Tap delete button → Task removed → Toast notification
+
+## 🧪 Testing
+
+- ✅ Add new tasks
+- ✅ Edit existing tasks
+- ✅ Toggle task completion
+- ✅ Delete tasks
+- ✅ Persistence across app restarts
+- ✅ Keyboard handling (show/hide)
+- ✅ Button positioning with keyboard
+- ✅ Toast notifications for all actions
+- ✅ Empty state handling
+
+## 📸 Demo
+
+<!-- Attach your demo video here -->
+
+[Demo Video](./demo-video.mp4)
+
+## 🔄 Future Enhancements (Optional)
+
+- [ ] Task categories/tags
+- [ ] Due dates and reminders
+- [ ] Task reordering (drag & drop)
+- [ ] Search/filter functionality
+- [ ] Dark mode support
+- [ ] Task archiving
+
+## 📝 Notes
+
+- All tasks persist locally using AsyncStorage
+- Toast timeout set to 1.5 seconds for quick feedback
+- New tasks are added to the top of the list
+- Completed tasks show strikethrough and gray color
+- Input field auto-focuses when opened
+- Keyboard automatically dismisses after actions
