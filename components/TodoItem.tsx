@@ -4,77 +4,22 @@ import {
   View,
   Text,
   TouchableOpacity,
-  TextInput,
-  Alert,
 } from 'react-native';
 import { Todo } from '../types/todo';
 
 interface TodoItemProps {
   todo: Todo;
-  isEditing: boolean;
-  editingText: string;
   onToggle: () => void;
   onDelete: () => void;
   onEdit: () => void;
-  onSaveEdit: () => void;
-  onCancelEdit: () => void;
-  onEditingTextChange: (text: string) => void;
 }
 
 export default function TodoItem({
   todo,
-  isEditing,
-  editingText,
   onToggle,
   onDelete,
   onEdit,
-  onSaveEdit,
-  onCancelEdit,
-  onEditingTextChange,
 }: TodoItemProps) {
-  const handleDelete = () => {
-    Alert.alert(
-      'Delete Todo',
-      'Are you sure you want to delete this item?',
-      [
-        {
-          text: 'Cancel',
-          onPress: () => {},
-          style: 'cancel',
-        },
-        {
-          text: 'Delete',
-          onPress: onDelete,
-          style: 'destructive',
-        },
-      ]
-    );
-  };
-
-  if (isEditing) {
-    return (
-      <View style={styles.editContainer}>
-        <View style={styles.editInputWrapper}>
-          <TextInput
-            style={styles.editInput}
-            value={editingText}
-            onChangeText={onEditingTextChange}
-            placeholder="Edit task..."
-            placeholderTextColor="#999"
-            autoFocus
-          />
-        </View>
-        <View style={styles.editActions}>
-          <TouchableOpacity style={styles.saveButton} onPress={onSaveEdit}>
-            <Text style={styles.saveButtonText}>Save</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.cancelButton} onPress={onCancelEdit}>
-            <Text style={styles.cancelButtonText}>Cancel</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    );
-  }
 
   return (
     <View style={[styles.container, todo.completed && styles.completedContainer]}>
@@ -100,7 +45,7 @@ export default function TodoItem({
         <TouchableOpacity style={styles.editButton} onPress={onEdit}>
           <Text style={styles.editButtonText}>✎</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+        <TouchableOpacity style={styles.deleteButton} onPress={onDelete}>
           <Text style={styles.deleteButtonText}>✕</Text>
         </TouchableOpacity>
       </View>
@@ -112,46 +57,44 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
+    backgroundColor: 'transparent',
     paddingVertical: 12,
-    paddingHorizontal: 16,
-    marginBottom: 10,
-    borderLeftWidth: 4,
-    borderLeftColor: '#4a90e2',
+    paddingHorizontal: 20,
+    marginBottom: 0,
   },
   completedContainer: {
-    borderLeftColor: '#9ccc65',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: 'transparent',
   },
   checkboxContainer: {
-    paddingRight: 12,
+    paddingRight: 16,
   },
   checkbox: {
-    width: 24,
-    height: 24,
+    width: 22,
+    height: 22,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: '#4a90e2',
+    borderColor: '#000',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: 'transparent',
   },
   checkboxChecked: {
-    backgroundColor: '#9ccc65',
-    borderColor: '#9ccc65',
+    backgroundColor: '#5BC0BE',
+    borderColor: '#5BC0BE',
   },
   checkmark: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 12,
+    fontWeight: '700',
   },
   contentContainer: {
     flex: 1,
   },
   todoText: {
-    fontSize: 16,
-    color: '#333',
-    fontWeight: '500',
+    fontSize: 17,
+    color: '#000',
+    fontWeight: '400',
+    letterSpacing: -0.2,
   },
   completedText: {
     color: '#999',
@@ -166,47 +109,47 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 6,
-    backgroundColor: '#e3f2fd',
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
   },
   editButtonText: {
     fontSize: 16,
-    color: '#4a90e2',
+    color: '#666',
     fontWeight: 'bold',
   },
   deleteButton: {
     width: 32,
     height: 32,
     borderRadius: 6,
-    backgroundColor: '#ffebee',
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
   },
   deleteButtonText: {
     fontSize: 16,
-    color: '#f44336',
+    color: '#666',
     fontWeight: 'bold',
   },
   editContainer: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 16,
-    marginBottom: 10,
-    borderLeftWidth: 4,
-    borderLeftColor: '#ff9800',
+    backgroundColor: '#F5F5F5',
+    borderRadius: 0,
+    padding: 20,
+    marginBottom: 0,
   },
   editInputWrapper: {
     marginBottom: 12,
   },
   editInput: {
-    borderWidth: 1,
-    borderColor: '#ff9800',
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-    color: '#333',
+    borderWidth: 0,
+    borderBottomWidth: 2,
+    borderBottomColor: '#5BC0BE',
+    borderRadius: 0,
+    paddingHorizontal: 0,
+    paddingVertical: 8,
+    fontSize: 17,
+    color: '#000',
+    backgroundColor: 'transparent',
   },
   editActions: {
     flexDirection: 'row',
@@ -216,8 +159,8 @@ const styles = StyleSheet.create({
   saveButton: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: '#4a90e2',
-    borderRadius: 6,
+    backgroundColor: '#5BC0BE',
+    borderRadius: 8,
   },
   saveButtonText: {
     color: '#fff',
@@ -228,7 +171,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     backgroundColor: '#e0e0e0',
-    borderRadius: 6,
+    borderRadius: 8,
   },
   cancelButtonText: {
     color: '#333',

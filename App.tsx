@@ -1,220 +1,123 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, View, FlatList, TextInput, TouchableOpacity, Text, Alert } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import TodoItem from './components/TodoItem';
-import { Todo } from './types/todo';
-
-const STORAGE_KEY = 'todos';
+import React, { useState } from 'react';
+import { StyleSheet, View, SafeAreaView } from 'react-native';
+import { useTodos } from './hooks/useTodos';
+import { Header } from './components/Header';
+import { InputBar } from './components/InputBar';
+import { TodoList } from './components/TodoList';
+import { AddTodoModal } from './components/AddTodoModal';
+import { EditTodoModal } from './components/EditTodoModal';
+import { DeleteTodoModal } from './components/DeleteTodoModal';
 
 export default function App() {
-  const [todos, setTodos] = useState<Todo[]>([]);
-  const [inputValue, setInputValue] = useState('');
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editingText, setEditingText] = useState('');
+  const {
+    todos,
+    inputValue,
+    setInputValue,
+    editingId,
+    editingText,
+    setEditingText,
+    addTodo,
+    deleteTodo,
+    toggleTodo,
+    startEdit,
+    saveEdit,
+    cancelEdit,
+    completedCount,
+  } = useTodos();
 
-  // Load todos from storage on app start
-  useEffect(() => {
-    loadTodos();
-  }, []);
+  const [addModalVisible, setAddModalVisible] = useState(false);
+  const [deleteModalVisible, setDeleteModalVisible] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
-  // Save todos to storage whenever they change
-  useEffect(() => {
-    saveTodos();
-  }, [todos]);
-
-  const loadTodos = async () => {
-    try {
-      const stored = await AsyncStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        setTodos(JSON.parse(stored));
-      }
-    } catch (error) {
-      console.error('Failed to load todos:', error);
-    }
+  const handleOpenAddModal = () => {
+    setAddModalVisible(true);
   };
 
-  const saveTodos = async () => {
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-    } catch (error) {
-      console.error('Failed to save todos:', error);
-    }
-  };
-
-  const addTodo = () => {
-    if (inputValue.trim() === '') {
-      Alert.alert('Empty Todo', 'Please enter a todo item');
-      return;
-    }
-
-    const newTodo: Todo = {
-      id: Date.now().toString(),
-      title: inputValue.trim(),
-      completed: false,
-      createdAt: new Date().toISOString(),
-    };
-
-    setTodos([newTodo, ...todos]);
+  const handleCloseAddModal = () => {
+    setAddModalVisible(false);
     setInputValue('');
   };
 
-  const deleteTodo = (id: string) => {
-    setTodos(todos.filter(todo => todo.id !== id));
+  const handleAddTodo = () => {
+    addTodo();
+    handleCloseAddModal();
   };
 
-  const toggleTodo = (id: string) => {
-    setTodos(
-      todos.map(todo =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-    );
+  const handleOpenDeleteModal = (id: string) => {
+    setDeleteTargetId(id);
+    setDeleteModalVisible(true);
   };
 
-  const startEdit = (id: string, title: string) => {
-    setEditingId(id);
-    setEditingText(title);
-  };
-
-  const saveEdit = () => {
-    if (editingText.trim() === '') {
-      Alert.alert('Empty Todo', 'Please enter a todo item');
-      return;
+  const handleConfirmDelete = () => {
+    if (deleteTargetId) {
+      deleteTodo(deleteTargetId);
+      setDeleteModalVisible(false);
+      setDeleteTargetId(null);
     }
-
-    setTodos(
-      todos.map(todo =>
-        todo.id === editingId ? { ...todo, title: editingText.trim() } : todo
-      )
-    );
-    setEditingId(null);
-    setEditingText('');
   };
 
-  const cancelEdit = () => {
-    setEditingId(null);
-    setEditingText('');
+  const handleCancelDelete = () => {
+    setDeleteModalVisible(false);
+    setDeleteTargetId(null);
   };
 
-  const completedCount = todos.filter(todo => todo.completed).length;
+  const handleEditTodo = (id: string, title: string) => {
+    startEdit(id, title);
+  };
+
+  const handleSaveEdit = () => {
+    saveEdit();
+  };
+
+  const handleCancelEdit = () => {
+    cancelEdit();
+  };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>tasked</Text>
-        <Text style={styles.subtitle}>
-          {completedCount} of {todos.length} completed
-        </Text>
-      </View>
-
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Add a new task..."
-          placeholderTextColor="#999"
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <Header completedCount={completedCount} totalCount={todos.length} />
+        <TodoList
+          todos={todos}
+          onToggle={toggleTodo}
+          onDelete={handleOpenDeleteModal}
+          onEdit={handleEditTodo}
+        />
+        <InputBar
+          onAddPress={handleOpenAddModal}
+          disabled={editingId !== null}
+        />
+        <AddTodoModal
+          visible={addModalVisible}
           value={inputValue}
           onChangeText={setInputValue}
-          onSubmitEditing={addTodo}
-          editable={editingId === null}
+          onAdd={handleAddTodo}
+          onClose={handleCloseAddModal}
         />
-        <TouchableOpacity
-          style={styles.addButton}
-          onPress={addTodo}
-          disabled={editingId !== null}
-        >
-          <Text style={styles.addButtonText}>+</Text>
-        </TouchableOpacity>
+        <EditTodoModal
+          visible={editingId !== null}
+          value={editingText}
+          onChangeText={setEditingText}
+          onSave={handleSaveEdit}
+          onCancel={handleCancelEdit}
+        />
+        <DeleteTodoModal
+          visible={deleteModalVisible}
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
+        />
       </View>
-
-      {todos.length === 0 ? (
-        <View style={styles.emptyState}>
-          <Text style={styles.emptyStateText}>No todos yet. Add one to get started!</Text>
-        </View>
-      ) : (
-        <FlatList
-          data={todos}
-          keyExtractor={item => item.id}
-          renderItem={({ item }) => (
-            <TodoItem
-              todo={item}
-              isEditing={editingId === item.id}
-              editingText={editingText}
-              onToggle={() => toggleTodo(item.id)}
-              onDelete={() => deleteTodo(item.id)}
-              onEdit={() => startEdit(item.id, item.title)}
-              onSaveEdit={saveEdit}
-              onCancelEdit={cancelEdit}
-              onEditingTextChange={setEditingText}
-            />
-          )}
-          contentContainerStyle={styles.listContent}
-        />
-      )}
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-    paddingTop: 60,
-  },
-  header: {
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: '700',
-    color: '#000',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#666',
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-    gap: 10,
-  },
-  input: {
+  safeArea: {
     flex: 1,
     backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    fontSize: 16,
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
   },
-  addButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 8,
-    backgroundColor: '#4a90e2',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  addButtonText: {
-    fontSize: 28,
-    color: '#fff',
-    fontWeight: 'bold',
-  },
-  listContent: {
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-  },
-  emptyState: {
+  container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 40,
-  },
-  emptyStateText: {
-    fontSize: 16,
-    color: '#999',
-    textAlign: 'center',
+    backgroundColor: '#fff',
   },
 });
